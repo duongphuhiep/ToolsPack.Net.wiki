@@ -205,13 +205,14 @@ using (AdoHelper db = new AdoHelper(connectionString))
 {
 	using (SqlDataReader rdr = db.ExecDataReader(qry, 
 	    "@Approved", true,
-	    "@Fuu", "Beuh",
-	    "@Foo", "Bazz", 50 //50 is the parameter size to optimize query cache in some case
+	    "@Foo", "Bazz", 50 //50 is the parameter length to optimize query cache in some case
+	    "@Fuu", "Beuh", //also a varchar parameter, but I do not declare the length (not recommended)
+	    "@Holly", null, //will be replaced by DBNull value
 	    "@Updated", new DateTime(2011, 3, 1)))
 	{
 	    while (rdr.Read())
 	    {
-	        rdr.GetValue<int?>("views");
+	        rdr.GetValue<int?>("views"); //no need to check null value anymore
 	        rdr.GetValue<DateTime?>("lastModified");
 	    }
 	}
