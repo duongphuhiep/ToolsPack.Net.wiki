@@ -155,14 +155,14 @@ var etw = ElapsedTimeWatcher.Create(Log, "checkIntraday").InfoEnd().AutoJump(150
 
 **Customize Start Context and End context**
 ```
-var etw = ElapsedTimeWatcher.Create(Log, "funcName", "Start_context", "End_context");
+var etw = ElapsedTimeWatcher.Create(Log, "foo", "Start_context", "End_context");
 ```
 will give
 ```
 22:56:59,866 [DEBUG] Begin Start_context
-22:56:59,970 [INFO ] blockCodeName - 102350 mcs - step 1
-22:57:00,144 [DEBUG] blockCodeName - 173295 mcs - step 2
-22:57:00,259 [INFO ] blockCodeName - 114036 mcs - Step 3)
+22:56:59,970 [INFO ] foo - 102350 mcs - step 1
+22:57:00,144 [DEBUG] foo - 173295 mcs - step 2
+22:57:00,259 [INFO ] foo - 114036 mcs - Step 3)
 22:57:00,452 [INFO ] End End_context : Total elapsed 585436 mcs
 ```
 We often display the parameter of the functions in the "Start context". Example:
