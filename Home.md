@@ -23,7 +23,7 @@ gives
 { item1; item2; item3; item4; ..and 996 (of 1000) more }
 ```
 
-* if the some of the items is very long to display in the log file
+* If some items in the array are very long. We should limit the length of individual item with `MaxItemLength()` so that long items will be displayed with `...` ellipsis
 
 ```
 var arr = new string[1000] {"Lorem ipsum kidda foom", "item2".."item1000"};
