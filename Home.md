@@ -51,7 +51,7 @@ Console.WriteLine(sw.Display()); //automaticly choose a time unit (day, hour, mi
 
 ## Log4NetQuickSetup
 
-In a Unit test project, or a quick console temporary application to try things, you donnot need to configure the log4net.config.
+In a Unit test project, or a temporary console application, you donnot have to configure the log4net.config any more.
 
 Call 
 ```
@@ -72,12 +72,14 @@ public class ArrayDisplayerTests
 	public static void SetUp(TestContext testContext)
 	{
 		Log4NetQuickSetup.SetUpConsole();
+		//or Log4NetQuickSetup.SetUpFile("mytest.log");
 	}
 
 	[TestMethod]
 	public void DisplayTest()
 	{
-		Log.Info("Hello it will display to the Console");
+		Log.Info("it will display to the Console");
+		//or to the file if you use SetUpFile()
 	}
 }
 ```
@@ -151,6 +153,44 @@ var etw = ElapsedTimeWatcher.Create(Log, "checkIntraday").InfoEnd().AutoJump(150
 * The above **sum up log** will switch to INFO if the total elapsed time exceeds 500 ms 
 * The above **sum up log** will switch to WARN if the total elapsed time exceeds 1 sec
 
+**Customize Start Context and End context**
+```
+var etw = ElapsedTimeWatcher.Create(Log, "funcName", "Start_context", "End_context");
+```
+will give
+```
+22:56:59,866 [DEBUG] Begin Start_context
+22:56:59,970 [INFO ] blockCodeName - 102350 mcs - step 1
+22:57:00,144 [DEBUG] blockCodeName - 173295 mcs - step 2
+22:57:00,259 [INFO ] blockCodeName - 114036 mcs - Step 3)
+22:57:00,452 [INFO ] End End_context : Total elapsed 585436 mcs
+```
+We often display the parameter of the functions in the "Start context". Example:
+```
+public void process(string val, bool useCache)
+{
+	var context = string.Format("process(val={0}, useCache={1})", val, useCache);
+	using (var etw = ElapsedTimeWatcher.Create(Log, "process", context))
+	{
+	    ...
+	    etw.Info("step 1");
+	    ...
+	    etw.DebugFormat("step 2");
+		...
+	    etw.Info("Step 3)");
+	    ...
+	} //"sum up log" is displayed here 
+}
+```
+will give
+```
+22:56:59,866 [DEBUG] Begin process(val=Lorem ipsum, useCache=true)
+22:56:59,970 [INFO ] process - 102350 mcs - step 1
+22:57:00,144 [DEBUG] process - 173295 mcs - step 2
+22:57:00,259 [INFO ] process - 114036 mcs - Step 3)
+22:57:00,452 [INFO ] End process(val=Lorem ipsum, useCache=true) : Total elapsed 585436 mcs
+```
+
 # ToolsPack.Sql
 
 Avoid redundancy of pure ADO.NET code 
@@ -190,7 +230,7 @@ using(TimedLock.Lock(obj, TimeSpan.FromSeconds(10)))
 }
 ```
 * The "synchronized code" will wait for other lock on `obj` free.
-* TimeOutException if the lock acquiring is longer than 10 sec
+* `TimeOutException` if the lock acquiring is longer than 10 sec
 
 ## NamedLocker
 
@@ -212,5 +252,5 @@ using (customerLocker.Lock(new[] {"peter", "david"}, 100))
 	//synchronized code
 }
 ```
-* The "synchronized code" will wait until the `"peter"` and `"buy"` key of the `CustomerLocker` object are free.
-* After 100 mili-second of waiting: TimeOutException
+* The "synchronized code" will wait until the `"peter"` and `"david"` key of the `CustomerLocker` object are free.
+* After 100 mili-second of waiting: `TimeOutException`
