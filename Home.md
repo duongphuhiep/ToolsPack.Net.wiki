@@ -144,7 +144,7 @@ class MyCalculator
 22:57:00,452 [INFO ] End blockCodeName : Total elapsed 585436 mcs
 ```
 
-**Auto Jump Log Level**
+### Auto Jump Log Level
 ```
 var etw = ElapsedTimeWatcher.Create(Log, "checkIntraday").InfoEnd().AutoJump(150, 250).AutoJumpLastLog(500, 1000)
 ```
@@ -153,7 +153,7 @@ var etw = ElapsedTimeWatcher.Create(Log, "checkIntraday").InfoEnd().AutoJump(150
 * The above **sum up log** will switch to INFO if the total elapsed time exceeds 500 ms 
 * The above **sum up log** will switch to WARN if the total elapsed time exceeds 1 sec
 
-**Customize Start Context and End context**
+### Customize Start Context and End context
 ```
 var etw = ElapsedTimeWatcher.Create(Log, "foo", "Start_context", "End_context");
 ```
