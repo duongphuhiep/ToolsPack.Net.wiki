@@ -14,7 +14,7 @@ Here is some brief introduction code. Navigate to the code and unit test samples
 ## ArrayDisplayer
 
 * Know to convert a IEnummerable to string in order do display in a log message
-```
+```CSharp
 var arr = new string[1000] {"item1".."item1000"};
 arr.Display().SeparatedBy("; ").MaxItems(4)
 ```
@@ -25,7 +25,7 @@ gives
 
 * If some items in the array are very long. We should limit the length of individual item with `MaxItemLength()` so that long items will be displayed with `...` ellipsis
 
-```
+```CSharp
 var arr = new string[1000] {"Lorem ipsum kidda foom", "item2".."item1000"};
 arr.Display().MaxItems(4).MaxItemLength(10)
 ```
@@ -40,7 +40,7 @@ gives
 ## StopwatchDisplayer
 
 convert `Stopwatch` to string
-```
+```CSharp
 Stopwatch sw;
 Console.WriteLine(sw.DisplayMili()); //get the display string in mili seconds "103 ms"
 Console.WriteLine(sw.DisplayMicro()); //get the display string in micro seconds "103,000 mcs"
@@ -50,7 +50,7 @@ Console.WriteLine(sw.Display()); //automaticly choose a time unit (day, hour, mi
 ## Tips
 
 For some serializable object which don't implement ToString(). Newtonsoft.Json can convert them to json. DO NOT use this technique on production. The reflection is bad for Perf..
-```
+```CSharp
 Newtonsoft.Json.JsonConvert.SerializeObject(someObject);
 ```
 
@@ -62,15 +62,15 @@ Newtonsoft.Json.JsonConvert.SerializeObject(someObject);
 In a Unit test project, or a temporary console application, you donnot have to configure the log4net.config any more.
 
 Call 
-```
+```CSharp
 Log4NetQuickSetup.SetUpConsole();
 ```
 or 
-```
+```CSharp
 Log4NetQuickSetup.SetUpFile("my_small_app.log");
 ```
 it will setup a typical log4net appender so that you can use them in your test application. Example:
-```
+```CSharp
 [TestClass]
 public class ArrayDisplayerTests
 {
@@ -99,7 +99,7 @@ See also [code-snippet to quickly configure log4net in a C# project](https://git
 use it to read `app.config`
 
 Example `app.config` of your application
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
 	<appSettings>
@@ -110,7 +110,7 @@ Example `app.config` of your application
 </configuration>
 ```
 You can read these value in your C# application
-```
+```CSharp
 ConfigReader.Read<string>("connectionString", "a default value if config not found");
 ConfigReader.Read<bool>("activePingService", false);
 ConfigReader.Read<int>("pollIteration", -1);
@@ -119,7 +119,7 @@ ConfigReader.Read<int>("pollIteration", -1);
 ## ElapsedTimeWatcher
 
 Micro-benchmark a part of code to investigate on performance
-```
+```CSharp
 class MyCalculator 
 {
 	private static readonly ILog Log = LogManager.GetLogger(typeof(MyCalculator));
@@ -153,7 +153,7 @@ class MyCalculator
 ```
 
 ### Auto Jump Log Level
-```
+```CSharp
 var etw = ElapsedTimeWatcher.Create(Log, "checkIntraday").InfoEnd().AutoJump(150, 250).AutoJumpLastLog(500, 1000)
 ```
 * The log level will auto jump to INFO if the elapsed time exceeds 150 ms
@@ -162,7 +162,7 @@ var etw = ElapsedTimeWatcher.Create(Log, "checkIntraday").InfoEnd().AutoJump(150
 * The above **sum up log** will switch to WARN if the total elapsed time exceeds 1 sec
 
 ### Customize Start Context and End context
-```
+```CSharp
 var etw = ElapsedTimeWatcher.Create(Log, "foo", "Start_context", "End_context");
 ```
 will give
@@ -174,7 +174,7 @@ will give
 22:57:00,452 [INFO ] End End_context : Total elapsed 585436 mcs
 ```
 We often display the parameter of the functions in the "Start context". Example:
-```
+```CSharp
 public void process(string val, bool useCache)
 {
 	var context = string.Format("process(val={0}, useCache={1})", val, useCache);
@@ -207,7 +207,7 @@ Avoid redundancy of pure ADO.NET code
  * I've made an improvement so that we can declare the length of VarChar parameters. [It is recommended to always declare length of the VarChar parameters](http://blogs.msdn.com/b/psssql/archive/2010/10/05/query-performance-and-plan-cache-issues-when-parameter-length-not-specified-correctly.aspx)
 * http://stackoverflow.com/a/18551053/347051
 
-```
+```CSharp
 string qry = "SELECT.. FROM.. WHERE ArtApproved = @Approved AND ArtUpdated > @Updated AND name <> @Foo";
 using (AdoHelper db = new AdoHelper(connectionString))
 {
@@ -232,7 +232,7 @@ using (AdoHelper db = new AdoHelper(connectionString))
 
 https://github.com/Haacked/TimedLock
 
-```
+```CSharp
 using(TimedLock.Lock(obj, TimeSpan.FromSeconds(10)))
 {
     //Thread safe operations
@@ -243,7 +243,7 @@ using(TimedLock.Lock(obj, TimeSpan.FromSeconds(10)))
 
 ## NamedLocker
 
-```
+```CSharp
 static readonly NamedLocker<string> CustomerLocker = new NamedLocker<string>();
 customerLocker.RunWithLock("Peter.Buy", () =>
 {
@@ -253,7 +253,7 @@ customerLocker.RunWithLock("Peter.Buy", () =>
 * The "synchronized code" will wait for other "Peter.Buy"` key free.
 
 ## MultiNamedTimedLocker
-```
+```CSharp
 static readonly MultiNamedTimedLocker<string> CustomerLocker = new MultiNamedTimedLocker<string>();
 
 using (customerLocker.Lock(new[] {"peter", "david"}, 100))
