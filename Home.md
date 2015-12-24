@@ -47,6 +47,14 @@ Console.WriteLine(sw.DisplayMicro()); //get the display string in micro seconds 
 Console.WriteLine(sw.Display()); //automaticly choose a time unit (day, hour, minute, seconde..) to display
 ```
 
+## Tips
+
+For some serializable object which don't implement ToString(). Newtonsoft.Json can convert them to json. DO NOT use this technique on production. The reflection is bad for Perf..
+```
+Newtonsoft.Json.JsonConvert.SerializeObject(someObject);
+```
+
+
 # ToolsPack.Log4net
 
 ## Log4NetQuickSetup
