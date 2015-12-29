@@ -1,11 +1,8 @@
-My collection of many small useful code-snippet .net, wrapping in reusable library with unobtrusive dependencies.
+My collection of many small useful code-snippet .NET, wrapping in reusable library with unobtrusive dependencies. Some of the most-used library are [published on nuget](https://www.nuget.org/profiles/duongphuhiep)
 
-Some of the most-used library are published on nuget.
-
-https://www.nuget.org/profiles/duongphuhiep
+[This sample](https://github.com/duongphuhiep/ToolsPack.Net/wiki/ToolsPack.Net-Usage-Sample) demonstrates How usefull `ToolsPack.Net` is.
 
 Here is some brief introduction code. Navigate to the code and unit test samples for more information.
-
 # ToolsPack.Displayer
 
 * No dependencies
