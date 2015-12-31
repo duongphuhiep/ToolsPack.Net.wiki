@@ -54,6 +54,7 @@ namespace Payment.Tests
         //see https://github.com/duongphuhiep/ToolsPack.Net/wiki#toolspacksql
         using (var db = new AdoHelper(connectionString))
         {
+          //we use 'etw' to log message and the benchmark
           etw.DebugFormat("Database connect OK, {0}", connectionString); //it will also display elapsed time to connect to database
 
           db.BeginTransaction(); //show how to make transaction (useless in this example)
@@ -62,17 +63,20 @@ namespace Payment.Tests
           using (var reader = db.ExecDataReader(query, "@tpy", 0))
           {
             etw.Debug("Exec query OK"); //it will also display elapsed time to execute the query
+
             while (reader.Read())
             {
+              //use another ADO.Net sugar helper to read cells value
               var name = reader.GetValue<string>("payment_method");
-              paymentMethods.Add(name);
+
+              paymentMethods.Add(name); //feed the list
             }
             etw.Debug("Collect data OK"); //it will also display elapsed time to read all the rows
           }
 
           db.Commit(); //show how to make transaction (useless in this example)
         }
-      }
+      } // end of the micro-benchmark, it will display the total time spent in this block
 
       //Convert an Array/List to a readable string
       //see https://github.com/duongphuhiep/ToolsPack.Net/wiki#toolspackdisplayer
