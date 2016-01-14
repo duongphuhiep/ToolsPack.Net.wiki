@@ -118,7 +118,10 @@ private static readonly ILog Log = LogManager.GetLogger(typeof(Program));
   </layout>
 </appender>
 ```
-`127.0.0.1` won't work on Windows
+The UDP appender in log4net 1.2.10.0 won't work for `127.0.0.1` bacause of the additional support of the IPv6 protocol, replace it by `127.0.0.2`.
+
+UDP is a “lightweight” protocol, which does not ensure, the UDP receiving of all datagrams, which are sent from the UDP appender. Normally, this isn't a problem, but in situations, where 1000 and more messages per second are transmitted, messages can get lost.
+
 
 ### TCP
 ```xml
