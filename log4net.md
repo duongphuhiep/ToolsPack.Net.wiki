@@ -111,6 +111,7 @@ private static readonly ILog Log = LogManager.GetLogger(typeof(Program));
 ### UDP
 ```xml
 <appender name="UdpAppender" type="log4net.Appender.UdpAppender">
+  <!-- <localPort value="8080" /> -->
   <param name="RemoteAddress" value="127.0.0.2" />
   <param name="RemotePort" value="877" />
   <layout type="log4net.Layout.XmlLayout">
