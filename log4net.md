@@ -132,3 +132,35 @@ UDP is a “lightweight” protocol, which does not ensure, the UDP receiving of
   <layout type="log4net.Layout.XmlLayout" />
 </appender>
 ```
+
+
+### Async appender
+```
+[assembly: log4net.Config.XmlConfigurator(ConfigFile="log4net.config", Watch = true)]
+```
+#### package.config
+```xml
+<package id="Log4Net.Async" version="2.0.0.0" targetFramework="net45" />
+```
+#### log4net.config
+```xml
+<log4net>
+		<appender name="RollingFileAppender" type="log4net.Appender.RollingFileAppender">
+			<file value=".\Logs\ReconciliationHelper.log" />
+			<appendToFile value="true" />
+			<rollingStyle value="Date" />
+			<datePattern value="'.'yyyy-MM-dd" />
+			<layout type="log4net.Layout.PatternLayout">
+				<conversionPattern value="%d %-5level - %message  [%logger{1}:%L]%newline" />
+				<!--<conversionPattern value="%d %-5level - %message  [%logger{1}]%newline" />-->
+			</layout>
+		</appender>
+		<appender name="AsyncRollingFileAppender" type="Log4Net.Async.AsyncForwardingAppender,Log4Net.Async">
+			<appender-ref ref="RollingFileAppender" />
+		</appender>
+		<root>
+			<level value="DEBUG" />
+			<appender-ref ref="AsyncRollingFileAppender" />
+		</root>
+	</log4net>
+```
