@@ -1,4 +1,7 @@
 ```cshart
+using log4net;
+using ToolsPack.Log4net;
+
 private static readonly ILog Log = LogManager.GetLogger(typeof(Global));
 ```
 
