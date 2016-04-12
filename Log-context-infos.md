@@ -1,6 +1,9 @@
 ```cshart
 using log4net;
 using ToolsPack.Log4net;
+using System.IO;
+using System.Diagnostics;
+using System.Reflection;
 
 private static readonly ILog Log = LogManager.GetLogger(typeof(Global));
 ```
