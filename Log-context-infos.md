@@ -1,4 +1,10 @@
+```cshart
+private static readonly ILog Log = LogManager.GetLogger(typeof(Global));
+```
+
 ```csharp
+Log4NetQuickSetup.SetUpFile(@"D:\dev\ws_dev03\lemonway_webservice_mb_xml\bin\Logs");
+
 Log.Info("Service is started");
 Log.InfoFormat("Environment.CurrentDirectory = {0}", Environment.CurrentDirectory);
 Log.InfoFormat("Directory.CurrentDirectory = {0}", Directory.GetCurrentDirectory());
