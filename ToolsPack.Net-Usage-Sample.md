@@ -94,7 +94,7 @@ namespace Payment.Tests
 11:37:17,801 [DEBUG] MakeQuery - 106062 mcs - Exec query OK [CallDboTests:0]
 11:37:17,812 [DEBUG] MakeQuery - 11381 mcs - Collect data OK [CallDboTests:0]
 11:37:17,869 [INFO ] End MakeQuery : Total elapsed 462548 mcs [CallDboTests:0]
-11:37:17,869 [INFO ] Payment method found { CARD, RIB, IDEAL, PRELEVEMENT, CHEQUE, NEOSURF, SOFORT, EUPAGO } [CallDboTests:71]
+11:37:17,869 [INFO ] Payment method found { CARD, RIB, PRELEVEMENT, CHEQUE, VOILA, OHMYGOD } [CallDboTests:71]
 ```
 
 Imagine How much code you should write without [ToolsPack.Net](https://github.com/duongphuhiep/ToolsPack.Net/wiki) to acheive the same things? 
