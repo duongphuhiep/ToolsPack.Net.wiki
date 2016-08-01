@@ -51,6 +51,13 @@ For some serializable object which don't implement ToString(). Newtonsoft.Json c
 Newtonsoft.Json.JsonConvert.SerializeObject(someObject);
 ```
 
+## Ellipsis
+
+```CSharp
+ArrayDisplayer.DefaultEllipsis("1234567890", 4, "..."); //gives "1234..."
+ArrayDisplayer.WordEllipsis("123 567 90", 5, "..."); //gives "123 567..."
+```
+
 
 # ToolsPack.Log4net
 
