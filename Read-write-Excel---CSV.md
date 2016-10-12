@@ -9,10 +9,8 @@ using (var excel = new ExcelPackage(new FileInfo(this.excelFilePath)))
 	var lastRow = activeSheet.Dimension.End.Row;
 	for (int i = 1; i <= lastRow; i++)
 	{
-		var nullableDate = activeSheet.Cells[i, 2].GetValue<int?>();
-		var date = SylkBaseDate.DateTime.AddDays(nullableDate.Value);
-
-		Journal = activeSheet.Cells[i, 3].GetValue<string>();
+		var nullableRef = activeSheet.Cells[i, 2].GetValue<int?>();
+		var description = activeSheet.Cells[i, 3].GetValue<string>();
 		var debit = activeSheet.Cells[i, 7].GetValue<decimal?>();
 	}
 }
