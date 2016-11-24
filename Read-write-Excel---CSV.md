@@ -48,6 +48,8 @@ using (var excel = new ExcelPackage(outputFile))
 
 	//set border
 	sheet.Row(row).Style.Border.Top.Style = ExcelBorderStyle.Medium;
+
+	excel.Save();
 }
 ```
 
