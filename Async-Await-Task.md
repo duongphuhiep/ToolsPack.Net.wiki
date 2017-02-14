@@ -1,4 +1,4 @@
-to read: Avoid [async void](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx)
+to read: Avoid async void [link 1](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx), [link 2](http://haacked.com/archive/2014/11/11/async-void-methods/)
 
 
 https://msdn.microsoft.com/en-us/library/hh873177(v=vs.110).aspx
