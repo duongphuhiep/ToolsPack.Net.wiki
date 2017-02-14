@@ -1,3 +1,6 @@
+to read: Avoid [async void](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx)
+
+
 https://msdn.microsoft.com/en-us/library/hh873177(v=vs.110).aspx
 
 # Workload: Compute-bound Tasks or I/O-bound Tasks or Mixed
