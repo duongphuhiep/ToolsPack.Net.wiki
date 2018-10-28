@@ -1,3 +1,12 @@
+# Quick theory revisit
+
+* 2 equal objects MUST to have the same hashCode
+* 2 objects which has the same hashCode might not be equal. 
+  * hashCode conflict means 2 different objects got the same hashCode
+* hashCode computation must to be very fast with minimum conflict otherwise it affect Dictionary performance
+
+* in C#, if we override Equals(), we usually should also override GetHashCode() and "==" base on the new Equals()
+
 ```csharp
 using System;
 
