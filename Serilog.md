@@ -6,7 +6,7 @@ Unfortunately all of this have not yet available on [.NetCore] (the future of .N
 
 Fortunately, I discover a better / quicker way to get log file in a new .NET and [.NetCore] project:
 
-**[Serilog]**
+# [Serilog]
 
 Go to your new .NET or .NetCore project, do you want some logs?
 
@@ -31,6 +31,34 @@ Log.Information("Here some logs");
 My above setup will write log message to both Console and log file.
 
 => You got logs in your project with no hassle!
+
+# Quick snippets
+
+**xunit** test case
+
+```c#
+using Xunit;
+using Xunit.Abstractions;
+using Serilog;
+
+public class SomethingTest
+{
+  public SomethingTest(ITestOutputHelper output)
+  {
+    Log.Logger = new LoggerConfiguration()
+      .MinimumLevel.Debug()
+      .Enrich.FromLogContext()
+      .WriteTo.Xunit(output, outputTemplate: "[{Timestamp:HH:mm:ss,fff} {Level:u3}] {Message:lj}{NewLine}{Exception}")  //write log to xunit output
+      .CreateLogger();
+  }
+  
+  [Fact]
+  public void FuncTest()
+  {
+    Log.Information("Here some logs {0} {@object}", foo, bar);
+  }
+}
+```
 
 [log4net]: https://logging.apache.org/log4net/
 [.NetCore]: https://www.microsoft.com/net/
