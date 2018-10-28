@@ -34,7 +34,17 @@ My above setup will write log message to both Console and log file.
 
 # Quick snippets
 
-**xunit** test case
+## Install packages
+```
+dotnet add package Serilog
+dotnet add package Serilog.Sinks.Console
+dotnet add package Serilog.Sinks.RollingFile
+```
+
+## Use [Serilog] in xunit test
+```
+dotnet add package Serilog.Sinks.Xunit2
+```
 
 ```c#
 using Xunit;
@@ -60,6 +70,60 @@ public class SomethingTest
 }
 ```
 
+## Use [Serilog] in ASP.NET core
+
+```
+dotnet add package Serilog.AspNetCore
+dotnet add package Serilog.Settings.Configuration
+dotnet add package Serilog.Sinks.RollingFile
+```
+
+```csharp
+public class Program
+{
+  public static void Main(string[] args)
+  {
+    CreateWebHostBuilder(args).Build().Run();
+  }
+
+  public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
+    WebHost.CreateDefaultBuilder(args)
+      .UseStartup<Startup>()
+      .UseSerilog(
+        (hostingContext, loggerConfiguration) => 
+          loggerConfiguration.ReadFrom.Configuration(hostingContext.Configuration)
+          //.Enrich.WithExceptionDetails() //TODO: add an Exceptions enricher https://github.com/RehanSaeed/Serilog.Exceptions
+          //.MinimumLevel.Override("Microsoft", LogEventLevel.Warning // note: we can also use a LoggingLevelSwitch here or in the configuration file in order to change this value with a remote api call
+        );
+}
+```
+
+**appsetting.json**
+
+```json
+{
+  "Serilog": {
+    "Using": [ "Serilog.Sinks.RollingFile" ],
+    "MinimumLevel": {
+      "Default": "Debug",
+      "Override": {
+        "Microsoft": "Warning",
+        "System": "Warning"
+      }
+    },
+    "Enrich": [ "FromLogContext" ],
+    "WriteTo": [
+      {
+        "Name": "RollingFile",
+        "Args": {
+          "pathFormat": "./logs/mrq-{Date}.log",
+          "outputTemplate": "{Timestamp:HH:mm:ss,fff} {Level:u3} {Message:lj}{NewLine}{Exception}"
+        }
+      }
+    ]
+  }
+}
+```
 [log4net]: https://logging.apache.org/log4net/
 [.NetCore]: https://www.microsoft.com/net/
 [Serilog]: https://serilog.net/
