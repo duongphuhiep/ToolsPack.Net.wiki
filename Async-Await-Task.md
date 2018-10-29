@@ -28,7 +28,7 @@ tt.Wait(); //t.Wait() will return immediately so we must to wait the unwrap task
 
 You will mostly see I/O-bounds code. The CPU-bounds code is quite rare, it is codes with big for-loop, heavy computational eg. regular expression, linq over object..
 
-Example: I/O-bounds code Load data from 100 databases:
+**Example:** I/O-bounds code Load data from 100 databases:
 
 **Good code**: attack all the database at once with asyn / await
 ```C#
@@ -55,11 +55,13 @@ public async List<House> LoadHousesInParalle() {
 }
 ```
 
-Example 2:
+**Example 2:**
+
 ```c#
+private static Random rand = new Random();
 /// let say this is an I/O Bound task
 private static async Task doSomeReadWriteAsync(int id) {
-    var t = rdn.Next(1000);
+    var t = rand.Next(1000);
     Log.Information($"{id} start {t}");
     await Task.Delay(t);
     Log.Information($"{id} end");
