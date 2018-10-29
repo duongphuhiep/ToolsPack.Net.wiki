@@ -72,7 +72,6 @@ private static async Task doSomeReadWriteAsync(int id) {
 ```c#
 private static async Task ForLoopTpl() {
     Log.Information("ForLoopTpl start");
-    var t = new List<Task>();
     for (int i = 0; i < 3; i++) {
         await doSomeReadWriteAsync(i);
     }
