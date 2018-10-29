@@ -55,6 +55,60 @@ public async List<House> LoadHousesInParalle() {
 }
 ```
 
+Example 2:
+```c#
+/// let say this is an I/O Bound task
+private static async Task doSomeReadWriteAsync(int id) {
+    var t = rdn.Next(1000);
+    Log.Information($"{id} start {t}");
+    await Task.Delay(t);
+    Log.Information($"{id} end");
+}
+```
+**Bad code** do read/write once by once
+```c#
+private static async Task ForLoopTpl() {
+    Log.Information("ForLoopTpl start");
+    var t = new List<Task>();
+    for (int i = 0; i < 3; i++) {
+        await doSomeReadWriteAsync(i);
+    }
+    Log.Information("ForLoopTpl end");
+}
+/*
+ForLoopTpl start
+0 start 443
+0 end
+1 start 906
+1 end
+2 start 186
+2 end
+ForLoopTpl end
+*/
+```
+**Good code**: read/write all at once in parallel
+```c#
+private static async Task ForLoopTpl() {
+    Log.Information("ForLoopTpl start");
+    var t = new List<Task>();
+    for (int i=0; i<3; i++) {
+        t.Add(doSomeReadWriteAsync(i));
+    }
+    await Task.WhenAll(t); //don't use Task.WaitAll() -> it will block the current thread
+    Log.Information("ForLoopTpl end");
+}
+/*
+ForLoopTpl start
+0 start 238
+1 start 419
+2 start 29
+2 end
+0 end
+1 end
+ForLoopTpl end
+*/
+```
+
 # [Void-Returning Task is only for event handler]
 
 * `async void f()` is a *void-returning* task (vrt)
