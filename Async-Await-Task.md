@@ -59,6 +59,7 @@ public async List<House> LoadHousesInParalle() {
 
 ```c#
 private static Random rand = new Random();
+
 /// let say this is an I/O Bound task
 private static async Task doSomeReadWriteAsync(int id) {
     var t = rand.Next(1000);
