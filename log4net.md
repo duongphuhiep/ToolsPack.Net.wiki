@@ -23,7 +23,7 @@ log4net.Config.XmlConfigurator.ConfigureAndWatch(finfo);
 <configuration>
     <configSections>
         <!-- <section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler,log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821" /> -->
-        <section name="log4net" type="log4net.Config.Log4NetConfxigurationSectionHandler,log4net, Version=1.2.14.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a" />
+        <section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler,log4net, Version=1.2.14.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a" />
     </configSections>
  
     <appSettings>
