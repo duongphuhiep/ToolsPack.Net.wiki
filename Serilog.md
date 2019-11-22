@@ -158,7 +158,12 @@ dotnet add package Serilog.Settings.AppSettings
         <add key="serilog:write-to:RollingFile.outputTemplate" value="{Timestamp: HH:mm:ss.fff} {Level:u3} {Message:lj}{NewLine}{Exception}" />
     </appSettings>
 </configuration>
-
+```
+then in **Program.cs**
+```
+Log.Logger = new LoggerConfiguration()
+            .ReadFrom.AppSettings()
+            .CreateLogger();
 ```
 
 
