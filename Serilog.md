@@ -124,6 +124,44 @@ public class Program
   }
 }
 ```
+
+## Use [Serilog] in Console App
+
+You can configure Serilog in code
+```
+const string OutputTemplate = "{Timestamp: HH:mm:ss.fff} {Level:u3} {Message:lj}{NewLine}{Exception}";
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Debug()
+    .Enrich.FromLogContext()
+    .WriteTo.Console(outputTemplate: OutputTemplate)  //write log to console
+    .WriteTo.RollingFile("./logs/{Date}.log", outputTemplate: OutputTemplate) //write log to a file
+    .CreateLogger();
+```
+
+Or you can configure Serilog in the app settings
+```
+dotnet add package Serilog.Settings.AppSettings
+```
+**app.config**
+```
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+    <appSettings>
+        <add key="serilog:minimum-level" value="Debug" />
+
+        <add key="serilog:using:Console" value="Serilog.Sinks.Console" />
+        <add key="serilog:write-to:Console" />
+        <add key="serilog:write-to:Console.outputTemplate" value="{Timestamp: HH:mm:ss.fff} {Level:u3} {Message:lj}{NewLine}{Exception}" />
+
+        <add key="serilog:using:RollingFile" value="Serilog.Sinks.RollingFile" />
+        <add key="serilog:write-to:RollingFile.pathFormat" value="./logs/{Date}.txt" />
+        <add key="serilog:write-to:RollingFile.outputTemplate" value="{Timestamp: HH:mm:ss.fff} {Level:u3} {Message:lj}{NewLine}{Exception}" />
+    </appSettings>
+</configuration>
+
+```
+
+
 [log4net]: https://logging.apache.org/log4net/
 [.NetCore]: https://www.microsoft.com/net/
 [Serilog]: https://serilog.net/
