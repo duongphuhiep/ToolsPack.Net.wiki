@@ -7,8 +7,8 @@ public static readonly ILoggerFactory LoggerFactory = Microsoft.Extensions.Loggi
     c.ClearProviders()
         .AddNLog(LogQuickConfig.SetupFileAndConsole("./logs/sync-refund.log"))
         .SetMinimumLevel(LogLevel.Debug)
-        .AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Debug) //log SQL requests
-        .AddFilter("Microsoft.EntityFrameworkCore.Model.Validation", LogLevel.Warning) //log bad database smell
+        .AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Debug) //log SQL requests (remove this line if not interested)
+        .AddFilter("Microsoft.EntityFrameworkCore.Model.Validation", LogLevel.Warning) //log bad database smell (remove this line if not interested)
         //disable other logs messages
         .AddFilter((category, logLevel) =>
         {
