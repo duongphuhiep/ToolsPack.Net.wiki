@@ -3,7 +3,7 @@
 public static readonly ILoggerFactory LoggerFactory = Microsoft.Extensions.Logging.LoggerFactory.Create(c =>
 {
 c.ClearProviders()
-.AddFilter("Microsoft.EntityFrameworkCore.Query", LogLevel.Debug)
+.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Debug)
 .AddFilter("Microsoft.EntityFrameworkCore.Model.Validation", LogLevel.Warning)
 .AddNLog(LogQuickConfig.SetupFileAndConsole("./logs/test.log"); //optional
 }
