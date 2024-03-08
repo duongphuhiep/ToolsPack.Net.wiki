@@ -29,4 +29,5 @@ https://xunit.net/docs/capturing-output#output-in-extensions
 
 ```sh
 dotnet test --logger "console;verbosity=detailed"
+dotnet test -filter:DisplayName~MyTest --logger "console;verbosity=detailed"
 ```
