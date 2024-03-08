@@ -21,3 +21,12 @@ ILogger logger = LogFactory.CreateLogger("G");
 
 logger.LogSendRequest("Hello World");
 ```
+
+
+# XUnit ITestOutputHelper
+
+https://xunit.net/docs/capturing-output#output-in-extensions
+
+```sh
+dotnet test --logger "console;verbosity=detailed"
+```
